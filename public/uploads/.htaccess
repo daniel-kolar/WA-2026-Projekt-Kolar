@@ -1,0 +1,7 @@
+# Defense-in-depth: never execute scripts uploaded by users, even if
+# something slipped past finfo validation, and disable directory listing.
+Options -Indexes
+
+<FilesMatch "\.(?i:php[0-9]*|phtml|phar|pl|py|cgi|sh|exe)$">
+    Require all denied
+</FilesMatch>

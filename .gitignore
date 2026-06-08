@@ -1,0 +1,19 @@
+# Uživatelské uploady — necommitujeme cizí obrázky.
+# Zachováváme jen .htaccess a .gitkeep, ať struktura složek zůstane v repu.
+/public/uploads/guitars/*
+!/public/uploads/guitars/.gitkeep
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+
+# OS smetí
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logy a temp
+*.log
+*.tmp

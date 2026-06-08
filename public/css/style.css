@@ -1,0 +1,116 @@
+/* Small overrides on top of Bootstrap 5 (loaded via CDN).
+   App runs in dark mode by default (data-bs-theme="dark" on <html>). */
+
+:root {
+    --tab-brand-accent: #f59e0b;   /* warm amber that reads well on dark BG */
+    --tab-brand-accent-hover: #fbbf24;
+}
+
+/* Brand mark (the inline SVG) inherits color via currentColor. */
+.brand-mark {
+    color: var(--tab-brand-accent);
+    transition: color .15s ease-in-out;
+}
+a:hover .brand-mark { color: var(--tab-brand-accent-hover); }
+
+/* Navbar brand: amber wordmark, white-ish on hover. */
+.navbar {
+    --bs-navbar-brand-color: var(--tab-brand-accent);
+    --bs-navbar-brand-hover-color: var(--tab-brand-accent-hover);
+}
+
+/* Hero on the home page — subtle elevation against the page background. */
+.hero {
+    background: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: .75rem;
+    box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .25);
+}
+.brand-hero .brand-mark {
+    display: block;
+}
+
+/* Tab content block — monospace + horizontal scroll for long ASCII tabs.
+   Uses theme variables so light/dark Bootstrap looks correct automatically. */
+.tab-content {
+    font-family: 'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace;
+    font-size: .95rem;
+    line-height: 1.4;
+    padding: 1rem;
+    background: var(--bs-tertiary-bg);
+    color: var(--bs-body-color);
+    border: 1px solid var(--bs-border-color);
+    border-radius: .375rem;
+    overflow-x: auto;
+    white-space: pre;
+    margin: 0;
+}
+.tab-textarea {
+    font-family: 'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace;
+    min-height: 18rem;
+}
+
+/* Guitar card image: equal heights across the grid. */
+.card-img-thumb {
+    height: 180px;
+    object-fit: cover;
+}
+
+/* Guitar detail image. */
+.detail-image {
+    max-width: 100%;
+    max-height: 500px;
+    border-radius: .375rem;
+}
+
+/* Comfortable reading width for the post body. */
+.post-body {
+    line-height: 1.6;
+    max-width: 70ch;
+}
+
+/* Comment card with a soft left border for visual nesting. */
+.comment-card {
+    border-left: 3px solid var(--bs-border-color);
+}
+
+/* Guitar review card — amber accent so reviews look distinct from comments. */
+.review-card {
+    border-left: 3px solid var(--tab-brand-accent);
+}
+.rating-star {
+    color: var(--tab-brand-accent);
+    font-size: 1.1em;
+}
+.rating-summary { display: inline-flex; align-items: baseline; gap: .25rem; }
+
+/* Metronome — visual beat indicator and tempo display. */
+.beat-indicator {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: var(--bs-tertiary-bg);
+    border: 4px solid var(--bs-border-color);
+    transition: transform 80ms ease-out,
+                background-color 80ms ease-out,
+                border-color 80ms ease-out;
+}
+.beat-indicator.pulse {
+    transform: scale(1.18);
+    background: var(--tab-brand-accent);
+    border-color: var(--tab-brand-accent);
+}
+.bpm-unit { font-size: 1.25rem; vertical-align: middle; }
+.metronome-stage { min-height: 140px; display: flex; align-items: center; justify-content: center; }
+
+/* Theme toggle button — clean nav-link look, single icon visible per theme. */
+.theme-toggle {
+    background: none;
+    border: none;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+}
+.theme-icon { vertical-align: middle; }
+[data-bs-theme="dark"]  .theme-icon-moon { display: none; }
+[data-bs-theme="light"] .theme-icon-sun  { display: none; }
