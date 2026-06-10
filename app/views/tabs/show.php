@@ -5,6 +5,7 @@ $difficultyLabels = [
     'intermediate' => 'Středně pokročilý',
     'advanced'     => 'Pokročilý',
 ];
+$tab = $tab ?? [];
 $isOwner   = isset($_SESSION['user_id']) && (int)$_SESSION['user_id'] === (int)$tab['user_id'];
 $isAdmin   = ($_SESSION['role'] ?? null) === 'admin';
 $canManage = $isOwner || $isAdmin;
@@ -14,23 +15,23 @@ $canManage = $isOwner || $isAdmin;
     <ol class="breadcrumb">
         <li class="breadcrumb-item"><a href="<?= htmlspecialchars($base, ENT_QUOTES, 'UTF-8') ?>/tabs">Tabs</a></li>
         <li class="breadcrumb-item active" aria-current="page">
-            <?= htmlspecialchars($tab['song_title'], ENT_QUOTES, 'UTF-8') ?>
+            <?= htmlspecialchars($tab['song_title'] ?? '', ENT_QUOTES, 'UTF-8') ?>
         </li>
     </ol>
 </nav>
 
-<h1 class="h3 mb-0"><?= htmlspecialchars($tab['song_title'], ENT_QUOTES, 'UTF-8') ?></h1>
-<p class="text-muted"><?= htmlspecialchars($tab['artist'], ENT_QUOTES, 'UTF-8') ?></p>
+<h1 class="h3 mb-0"><?= htmlspecialchars($tab['song_title'] ?? '', ENT_QUOTES, 'UTF-8') ?></h1>
+<p class="text-muted"><?= htmlspecialchars($tab['artist'] ?? '', ENT_QUOTES, 'UTF-8') ?></p>
 
 <div class="d-flex flex-wrap gap-3 small text-muted mb-3">
-    <span><strong>Ladění:</strong> <?= htmlspecialchars($tab['tuning'], ENT_QUOTES, 'UTF-8') ?></span>
+    <span><strong>Ladění:</strong> <?= htmlspecialchars($tab['tuning'] ?? '', ENT_QUOTES, 'UTF-8') ?></span>
     <span><strong>Kapodastr:</strong>
         <?= (int)$tab['capo'] === 0 ? 'bez kapodastru' : ((int)$tab['capo'] . '. lad.') ?>
     </span>
     <span><strong>Obtížnost:</strong>
         <?= htmlspecialchars($difficultyLabels[$tab['difficulty']] ?? $tab['difficulty'], ENT_QUOTES, 'UTF-8') ?>
     </span>
-    <span><strong>Autor zápisu:</strong> <?= htmlspecialchars($tab['owner_username'], ENT_QUOTES, 'UTF-8') ?></span>
+    <span><strong>Autor zápisu:</strong> <?= htmlspecialchars($tab['owner_username'] ?? '', ENT_QUOTES, 'UTF-8') ?></span>
 </div>
 
 <div class="mb-2">
@@ -39,7 +40,7 @@ $canManage = $isOwner || $isAdmin;
     </button>
 </div>
 
-<pre id="tab-content" class="tab-content"><?= htmlspecialchars($tab['content'], ENT_QUOTES, 'UTF-8') ?></pre>
+<pre id="tab-content" class="tab-content"><?= htmlspecialchars($tab['content'] ?? '', ENT_QUOTES, 'UTF-8') ?></pre>
 
 <?php if ($canManage): ?>
     <div class="d-flex gap-2 mt-3 align-items-center">

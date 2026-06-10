@@ -6,9 +6,15 @@ $typeLabels = [
     'classical' => 'Klasická',
     'bass'      => 'Baskytara',
 ];
+$types = $types ?? array_keys($typeLabels);
+$old = $old ?? [];
 $maxYear = (int)date('Y') + 1;
-$cancelUrl = $mode === 'edit'
-    ? $base . '/guitars/show/' . (int)$guitarId
+$mode = $mode ?? 'create';
+$guitarId = isset($guitarId)
+    ? (int)$guitarId
+    : (int)($guitar['id'] ?? 0);
+$cancelUrl = $mode === 'edit' && $guitarId > 0
+    ? $base . '/guitars/show/' . $guitarId
     : $base . '/guitars';
 ?>
 
@@ -27,18 +33,18 @@ $cancelUrl = $mode === 'edit'
         <?php endif; ?>
 
         <form method="post" enctype="multipart/form-data" novalidate>
-            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8') ?>">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf ?? '', ENT_QUOTES, 'UTF-8') ?>">
 
             <div class="row g-3">
                 <div class="col-md-6">
                     <label for="brand" class="form-label">Značka</label>
                     <input type="text" class="form-control" id="brand" name="brand" maxlength="100" required
-                           value="<?= htmlspecialchars($old['brand'], ENT_QUOTES, 'UTF-8') ?>">
+                           value="<?= htmlspecialchars($old['brand'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
                 </div>
                 <div class="col-md-6">
                     <label for="model" class="form-label">Model</label>
                     <input type="text" class="form-control" id="model" name="model" maxlength="100" required
-                           value="<?= htmlspecialchars($old['model'], ENT_QUOTES, 'UTF-8') ?>">
+                           value="<?= htmlspecialchars($old['model'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
                 </div>
                 <div class="col-md-4">
                     <label for="type" class="form-label">Typ</label>
@@ -54,16 +60,16 @@ $cancelUrl = $mode === 'edit'
                 <div class="col-md-4">
                     <label for="year" class="form-label">Rok <span class="text-muted small">(volitelné)</span></label>
                     <input type="number" class="form-control" id="year" name="year" min="1900" max="<?= $maxYear ?>"
-                           value="<?= htmlspecialchars((string)$old['year'], ENT_QUOTES, 'UTF-8') ?>">
+                           value="<?= htmlspecialchars((string)($old['year'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
                 </div>
                 <div class="col-md-4">
                     <label for="color" class="form-label">Barva <span class="text-muted small">(volitelné)</span></label>
                     <input type="text" class="form-control" id="color" name="color" maxlength="50"
-                           value="<?= htmlspecialchars($old['color'], ENT_QUOTES, 'UTF-8') ?>">
+                           value="<?= htmlspecialchars($old['color'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
                 </div>
                 <div class="col-12">
                     <label for="description" class="form-label">Popis <span class="text-muted small">(volitelné)</span></label>
-                    <textarea class="form-control" id="description" name="description" rows="5"><?= htmlspecialchars($old['description'], ENT_QUOTES, 'UTF-8') ?></textarea>
+                    <textarea class="form-control" id="description" name="description" rows="5"><?= htmlspecialchars($old['description'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
                 </div>
                 <div class="col-12">
                     <label for="image" class="form-label">Obrázek</label>

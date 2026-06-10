@@ -17,12 +17,12 @@ $base = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/');
         <?php endif; ?>
 
         <form method="post" novalidate>
-            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8') ?>">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf ?? '', ENT_QUOTES, 'UTF-8') ?>">
 
             <div class="mb-3">
                 <label for="username" class="form-label">Uživatelské jméno</label>
                 <input type="text" class="form-control" id="username" name="username" required maxlength="50"
-                       value="<?= htmlspecialchars($old['username'], ENT_QUOTES, 'UTF-8') ?>" autofocus>
+                       value="<?= htmlspecialchars($old['username'] ?? '', ENT_QUOTES, 'UTF-8') ?>" autofocus>
             </div>
             <div class="mb-3">
                 <label for="password" class="form-label">Heslo</label>

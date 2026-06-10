@@ -6,9 +6,13 @@ $typeLabels = [
     'classical' => 'Klasická',
     'bass'      => 'Baskytara',
 ];
-$isOwner   = isset($_SESSION['user_id']) && (int)$_SESSION['user_id'] === (int)$guitar['user_id'];
+$guitar    = $guitar ?? [];
+$isOwner   = isset($_SESSION['user_id']) && isset($guitar['user_id']) && (int)$_SESSION['user_id'] === (int)$guitar['user_id'];
 $isAdmin   = ($_SESSION['role'] ?? null) === 'admin';
 $canManage = $isOwner || $isAdmin;
+$canReview = $canReview ?? false;
+$reviews   = $reviews ?? [];
+$userReview = $userReview ?? null;
 ?>
 
 <nav aria-label="breadcrumb">
@@ -95,7 +99,7 @@ $canManage = $isOwner || $isAdmin;
         <form method="post"
               action="<?= htmlspecialchars($base, ENT_QUOTES, 'UTF-8') ?>/guitars/review/<?= (int)$guitar['id'] ?>"
               class="card card-body mb-4">
-            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8') ?>">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf ?? '', ENT_QUOTES, 'UTF-8') ?>">
             <div class="row g-3 align-items-end">
                 <div class="col-md-3">
                     <label for="rating" class="form-label">Hodnocení</label>

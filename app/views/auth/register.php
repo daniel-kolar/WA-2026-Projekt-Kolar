@@ -13,20 +13,20 @@
         <?php endif; ?>
 
         <form method="post" novalidate>
-            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8') ?>">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf ?? '', ENT_QUOTES, 'UTF-8') ?>">
 
             <div class="mb-3">
                 <label for="username" class="form-label">Uživatelské jméno</label>
                 <input type="text" class="form-control" id="username" name="username"
                        required maxlength="50"
-                       value="<?= htmlspecialchars($old['username'], ENT_QUOTES, 'UTF-8') ?>" autofocus>
+                       value="<?= htmlspecialchars($old['username'] ?? '', ENT_QUOTES, 'UTF-8') ?>" autofocus>
                 <div class="form-text">1–50 znaků, písmena / číslice / podtržítko.</div>
             </div>
             <div class="mb-3">
                 <label for="email" class="form-label">E-mail</label>
                 <input type="email" class="form-control" id="email" name="email"
                        required maxlength="190"
-                       value="<?= htmlspecialchars($old['email'], ENT_QUOTES, 'UTF-8') ?>">
+                       value="<?= htmlspecialchars($old['email'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
             </div>
             <div class="mb-3">
                 <label for="password" class="form-label">Heslo</label>

@@ -1,6 +1,12 @@
 <?php
 $base = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/');
-$isOwner   = isset($_SESSION['user_id']) && (int)$_SESSION['user_id'] === (int)$post['user_id'];
+if (!isset($post)) {
+    $post = [];
+}
+if (!isset($comments) || !is_array($comments)) {
+    $comments = [];
+}
+$isOwner   = isset($_SESSION['user_id']) && (int)$_SESSION['user_id'] === (int)($post['user_id'] ?? 0);
 $isAdmin   = ($_SESSION['role'] ?? null) === 'admin';
 $canManage = $isOwner || $isAdmin;
 ?>
@@ -9,16 +15,16 @@ $canManage = $isOwner || $isAdmin;
     <ol class="breadcrumb">
         <li class="breadcrumb-item"><a href="<?= htmlspecialchars($base, ENT_QUOTES, 'UTF-8') ?>/posts">Blog</a></li>
         <li class="breadcrumb-item active" aria-current="page">
-            <?= htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8') ?>
+            <?= htmlspecialchars($post['title'] ?? '', ENT_QUOTES, 'UTF-8') ?>
         </li>
     </ol>
 </nav>
 
 <article>
-    <h1 class="h3 mb-2"><?= htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8') ?></h1>
+    <h1 class="h3 mb-2"><?= htmlspecialchars($post['title'] ?? '', ENT_QUOTES, 'UTF-8') ?></h1>
 
     <p class="text-muted small mb-2">
-        Autor: <?= htmlspecialchars($post['author_username'], ENT_QUOTES, 'UTF-8') ?>
+        Autor: <?= htmlspecialchars($post['author_username'] ?? '' , ENT_QUOTES, 'UTF-8') ?>
         · Publikováno: <?= htmlspecialchars(date('j. n. Y H:i', strtotime($post['created_at'])), ENT_QUOTES, 'UTF-8') ?>
     </p>
 

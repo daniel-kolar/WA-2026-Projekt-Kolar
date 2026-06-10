@@ -1,5 +1,6 @@
 <?php
 $base = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/');
+$heading = $heading ?? 'Taby';
 $difficultyLabels = [
     'beginner'     => 'Začátečník',
     'intermediate' => 'Středně pokročilý',
